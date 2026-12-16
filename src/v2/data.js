@@ -39,7 +39,7 @@ export const experience = [
         link: "https://wearebit.com/",
         location: "Amsterdam",
         title: "CS Student Developer",
-        period: "2026 – Present",
+        period: "Nov 2026 – Present",
         current: true,
         tags: ["Prototyping", "Product decisions", "Azure DevOps"],
         points: [
