@@ -40,23 +40,21 @@
     color: var(--lightest-slate) !important;
 }
 
-.PrivateTabIndicator-colorSecondary-5 {
-    background-color: var(--pink-bright) !important;
-}
-.jss5 {
-    background-color: var(--pink-bright) !important;
-}
-
-.makeStyles-tabs-2 {
-    border-right: 1px solid var(--lightest-navy) !important;
-}
-
 #experience .MuiTab-root {
     padding: 6px 20px;
 }
 
-.MuiButtonBase-root:focus {
+.MuiButtonBase-root:focus,
+#experience .Mui-selected {
     color: var(--pink-bright) !important;
+}
+
+#experience .MuiTab-root {
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#experience .MuiTab-root:hover {
+    background-color: var(--light-navy);
 }
 
 ul {
@@ -76,12 +74,13 @@ ul {
     padding-left: 30px;
     padding-bottom: 16px;
     font-size: 18px;
+    line-height: 1.5;
     color: var(--slate);
 }
 
 .job-description {
     padding-top: 24px;
-    max-width: 650px;
+    max-width: 700px;
     font-family: "NTR", sans-serif;
     font-size: 20px;
 }

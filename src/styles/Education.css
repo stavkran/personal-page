@@ -1,93 +1,126 @@
 #education {
     padding-left: 15%;
     padding-right: 25%;
-    min-height: 60vh;
-    margin-bottom: 8%;
+    margin-bottom: 10%;
 }
 
 .education-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(300px, 1fr));
-    grid-gap: 10px;
-}
-
-@media (max-width: 1080px) {
-    .projects-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 20px;
 }
 
 .education-card {
-    position: relative;
-    cursor: default;
     display: flex;
     flex-direction: column;
-    position: relative;
     height: 100%;
-    padding: 1rem 1.75rem;
+    padding: 2rem 1.75rem;
+    background-color: var(--light-navy);
     border-radius: 16px;
-    z-index: 2;
+    cursor: default;
+    transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
 .education-card:hover {
     transform: translateY(-7px);
-    /* background-color: var(--lightest-navy); */
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.021);
-    z-index: 1;
+    background-color: var(--lightest-navy);
 }
 
+.education-card-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
 
 .education-image {
-    align-self: center;
-    width: 180px;
-    height: 180px; 
-    object-fit: contain; 
-    /* border-radius: 50%;  */
-    /* overflow: hidden;  */
-    margin-bottom: 15px;
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px !important;
+    object-fit: contain;
     border-radius: 100%;
+    background-color: var(--white);
 }
 
-.education-content {
-    text-align: center;
+.education-card h3 {
     font-family: "NTR", sans-serif;
     color: var(--lightest-slate);
-    font-size: 22px;
-    font-weight: lighter;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
 }
 
-.education-desc {
-    text-align: center;
+.education-institution {
+    font-family: "NTR", sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 4px 0 0;
+}
+
+.education-period {
     font-family: "NTR", sans-serif;
     color: var(--slate);
-    font-size: 18px;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    margin: 4px 0 0;
 }
 
-.education-credential {
-    text-align: center;
+ul.education-details {
+    margin: 24px 0 0;
+    padding: 0;
+}
+
+.education-details li {
+    position: relative;
+    padding-left: 24px;
+    padding-bottom: 10px;
     font-family: "NTR", sans-serif;
-    font-size: 19px;
-    font-weight:lighter;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--slate);
 }
 
-.education-credential a {
-    display: inline-block;
-    padding: 10px 20px;
-    border: 2px solid var(--pink-bright); /* Adjust border color as needed */
-    border-radius: 20px; /* Adjust border radius to make it circular */
-    text-decoration: none;
+.education-details li::before {
+    content: "▹";
     color: var(--pink-bright);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    position: absolute;
+    left: 0;
 }
 
-.education-credential a:hover {
-    background-color: var(--pink-bright);
-    color: #fff; /* Change text color on hover as needed */
+@media only screen and (max-width: 1080px) {
+    .education-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
+@media only screen and (min-width: 605px) and (max-width: 992px) {
+    #education {
+        padding-left: unset;
+        padding-right: unset;
+        margin-bottom: 20%;
+        margin-left: 3%;
+        margin-right: 3%;
+    }
+}
 
-@media (max-width: 1080px) {
-    .educations-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+@media only screen and (max-width: 600px) {
+    #education {
+        padding-left: unset;
+        padding-right: unset;
+        margin-bottom: 20%;
+        margin-left: 3%;
+    }
+
+    .education-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .education-image {
+        width: 56px;
+        height: 56px !important;
+    }
+
+    .education-card h3 {
+        font-size: 20px;
     }
 }

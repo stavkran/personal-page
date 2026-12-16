@@ -47,8 +47,8 @@
     color: var(--slate);
     font-family: "NTR", sans-serif;
     font-size: 22px;
-    max-width: 40%;
-    text-align: justify;
+    line-height: 1.6;
+    max-width: 620px;
     padding-bottom: 50px;
 }
 
@@ -60,6 +60,7 @@
     cursor: pointer;
     border: 1px solid var(--pink-bright);
     border-radius: 4px;
+    transition: background-color 0.25s ease;
 }
 
 .intro-contact:hover {

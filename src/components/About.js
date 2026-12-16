@@ -19,7 +19,9 @@ class About extends React.Component {
     render() {
         const one = (
         <p>
-            I graduated in Digital Systems from the <a href="https://www.ds.unipi.gr/" target="_blank"> University of Piraeus</a> and I’m now pursuing an MSc in Computer Science at the <a href="https://www.uva.nl/en" target="_blank">University of Amsterdam</a>, where I focus on Distributed Systems and Parallel Computing. I’m especially interested in full-stack development, low-level programming, and building scalable systems that bring ideas to life.
+            I'm a software engineer with a focus on distributed systems and backend development. I studied Digital Systems at the <a href="https://www.ds.unipi.gr/" target="_blank" rel="noopener noreferrer">University of Piraeus</a>, where my thesis analysed road network data for hotspot discovery, and then spent two years building backend and enterprise software, from cybersecurity platforms at Cyber Noesis to high-volume telecom order flows at Cognity.
+            <br/><br/>
+            Now I'm pursuing an MSc in Computer Science at the <a href="https://www.uva.nl/en" target="_blank" rel="noopener noreferrer">University of Amsterdam</a> and <a href="https://vu.nl/en" target="_blank" rel="noopener noreferrer">VU</a>, focusing on distributed systems, parallel computing and operating systems. I'm a co-author of OpenDT, a self-calibrating digital twin for datacenter performance and sustainability, published at ICPE 2026.
         </p>
     );
     const desc_items = [one];
@@ -27,15 +29,16 @@ class About extends React.Component {
     const tech_stack = [
         "Java",
         "Spring Boot",
-        "C",
-        ".NET",
-        "Javascript",
         "Python",
         "Django",
+        "C / C++",
+        "JavaScript",
         "React.js",
         "SQL",
         "MongoDB",
         "Docker",
+        "Kubernetes",
+        "Jenkins",
     ];
 
     const tech_items = tech_stack.map(stack => <li>{stack}</li>);
@@ -53,7 +56,7 @@ class About extends React.Component {
                 <ul className="tech-stack">
                 {tech_stack.map(function (tech_item, i) {
                     return (
-                    <FadeInSection delay={`${i + 1}00ms`}>
+                    <FadeInSection delay={`${i + 1}00ms`} key={tech_item}>
                         <li>{tech_item}</li>
                     </FadeInSection>
                     );
@@ -61,7 +64,7 @@ class About extends React.Component {
                 </ul>
             </div>
             <div className="about-image">
-                <img src={"/personal-page/assets/me.jpg"} alt=""/>
+                <img src={"/personal-page/assets/me.png"} alt="Stavriana Kraniti"/>
             </div>
             </div>
         </FadeInSection>

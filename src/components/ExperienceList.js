@@ -1,11 +1,10 @@
-import React, { useEffect } from "react";
+import React from "react";
 import PropTypes from "prop-types";
 import { makeStyles } from "@material-ui/core/styles";
 import Tabs from "@material-ui/core/Tabs";
 import Tab from "@material-ui/core/Tab";
 import Typography from "@material-ui/core/Typography";
 import Box from "@material-ui/core/Box";
-import FadeInSection from "./FadeInSection";
 
 const isHorizontal = window.innerWidth < 600;
 
@@ -68,12 +67,19 @@ function TabPanel(props) {
     const useStyles = makeStyles(theme => ({
     root: {
         flexGrow: 1,
-        backgroundColor: "theme.palette.background.paper",
         display: "flex",
-        height: 300
+        minHeight: 340,
+        [theme.breakpoints.down("xs")]: {
+            flexDirection: "column"
+        }
     },
     tabs: {
-        borderRight: `1px solid ${theme.palette.divider}`
+        borderRight: "1px solid var(--lightest-navy)",
+        flexShrink: 0,
+        [theme.breakpoints.down("xs")]: {
+            borderRight: "none",
+            borderBottom: "1px solid var(--lightest-navy)"
+        }
     }
     }));
 
@@ -82,33 +88,40 @@ function TabPanel(props) {
     const [value, setValue] = React.useState(0);
 
     const experienceItems = {
+        "VU S2 Group": {
+            jobTitle: "Research Assistant @",
+            duration: "NOV 2026 - PRESENT",
+            desc: [
+                "Work on Phoenix, a research project of the S2 Group at VU Amsterdam.",
+                "Integrate the SAF Toolkit with SIIA and run experiments to evaluate the combined approach."
+            ]
+        },
+        "VU Amsterdam": {
+            jobTitle: "Teaching Assistant @",
+            duration: "SEP 2026 - OCT 2026",
+            desc: [
+                "Ran the weekly tutorial sessions for the MSc course Digitalisation and Sustainability, guiding student teams through the sustainability trade-offs of digitalising a sector of their choice.",
+                "Met with the professor every week to discuss team progress and stay aligned on feedback and grading.",
+                "Graded individual and group assignments, writing feedback that helped students sharpen their analysis and scientific writing."
+            ]
+        },
         "Cognity": {
             jobTitle: "Software Engineer @",
-            duration: "APR 2024 - AUG 2025",
+            duration: "MAR 2024 - AUG 2025",
             desc: [
-                // "Working on a project for OTE, the largest telecom company in Greece.",
-                "Streamlined legacy order management for a telecom, aligning processes with evolving needs.",
-                "Resolved daily technical issues in order flows, maintaining optimal system performance.",
-                "Collaborated with CRM to develop scalable, high-performance microservices for enterprise clients.",
-                "Documented technical processes and resolutions for team knowledge sharing."
+                "Managed and optimized legacy order management flows for a major telecom company, ensuring process integrity, scalability and alignment with evolving business requirements.",
+                "Collaborated with the CRM team to design and enhance core microservice operations, contributing to process automation and workflow simplification.",
+                "Investigated and resolved production incidents across high-volume telecom workflows, performing root-cause analysis across services and working with QA and operations to prevent recurrence."
             ]
         },
         "Cyber Noesis": {
-        // jobTitle: "Software Development Intern @",
-        // duration: "APR 2023 - JUN ",
-        // desc: [
-        //     "Collaborated with the software development team to develop, test, and maintain software applications and systems used in cybersecurity.",
-        //     "Gained hands-on experience working with cutting-edge technologies and contributing to the development of software products.",
-        //     "Participated in code reviews and provided constructive feedback to improve code quality. Helped identify and resolve software defects and issues. Also, assisted in conducting research and development activities to support new product development or enhancements to existing products."
-        // ]
-        jobTitle: "Software Developer @",
-        duration: "APR 2023 - OCT 2023",
-        desc: [
-            "Developed and maintained software applications and systems, ensuring they meet the organization's security needs effectively.",
-            "Participated in the containerization of applications using Docker for efficient deployment and scalability in cybersecurity operations.",
-            "Collaborated with the tech team to gather requirements and implement new features, aligning software development with cybersecurity goals.",
-            "Contributed to code reviews, troubleshoot, and resolve software defects to improve code quality and enhance cybersecurity software reliability."
-        ]
+            jobTitle: "Software Engineer @",
+            duration: "APR 2023 - OCT 2023",
+            desc: [
+                "Designed and developed cybersecurity applications, including a Django platform for phishing simulations and risk assessments, with CI/CD pipelines and containerized Docker deployments.",
+                "Improved system reliability by managing network and server configurations, troubleshooting defects and raising code quality.",
+                "Authored technical documentation (user manuals, API references) and mentored new hires to support smooth onboarding."
+            ]
         }
     };
 
@@ -124,13 +137,14 @@ function TabPanel(props) {
             value={value}
             onChange={handleChange}
             className={classes.tabs}
+            TabIndicatorProps={{ style: { backgroundColor: "var(--pink-bright)" } }}
         >
             {Object.keys(experienceItems).map((key, i) => (
-            <Tab label={isHorizontal ? `0${i}.` : key} {...a11yProps(i)} />
+            <Tab key={key} label={isHorizontal ? `0${i}.` : key} {...a11yProps(i)} />
             ))}
         </Tabs>
         {Object.keys(experienceItems).map((key, i) => (
-            <TabPanel value={value} index={i}>
+            <TabPanel key={key} value={value} index={i}>
             <span className="joblist-job-title">
                 {experienceItems[key]["jobTitle"] + " "}
             </span>
@@ -140,12 +154,7 @@ function TabPanel(props) {
             </div>
             <ul className="job-description">
                 {experienceItems[key]["desc"].map(function (descItem, i) {
-                return (
-                    <li key={i}>{descItem}</li>
-                    // <FadeInSection delay={`${i + 1}00ms`}>
-                    // <li key={i}>{descItem}</li>
-                    // </FadeInSection>
-                );
+                return <li key={i}>{descItem}</li>;
                 })}
             </ul>
             </TabPanel>

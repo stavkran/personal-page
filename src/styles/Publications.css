@@ -1,0 +1,110 @@
+#publications {
+    padding-left: 15%;
+    padding-right: 25%;
+    margin-bottom: 10%;
+}
+
+.publication-card {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    padding: 2rem 1.75rem;
+    background-color: var(--light-navy);
+    border-radius: 16px;
+    cursor: default;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.publication-card:hover {
+    transform: translateY(-7px);
+    background-color: var(--lightest-navy);
+}
+
+.publication-icon {
+    color: var(--pink-bright);
+    flex-shrink: 0;
+}
+
+.publication-date {
+    font-family: "NTR", sans-serif;
+    color: var(--slate);
+    font-size: 15px;
+    letter-spacing: 0.05em;
+}
+
+.publication-title {
+    font-family: "NTR", sans-serif;
+    color: var(--lightest-slate);
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.3;
+    margin: 6px 0 12px;
+}
+
+.publication-authors {
+    font-family: "NTR", sans-serif;
+    color: var(--light-slate);
+    font-size: 17px;
+}
+
+.publication-authors b {
+    font-size: inherit;
+    color: var(--lightest-slate);
+}
+
+.publication-venue {
+    font-family: "NTR", sans-serif;
+    color: var(--slate);
+    font-size: 16px;
+    font-style: italic;
+    margin-top: 6px;
+}
+
+.publication-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.publication-links a {
+    font-family: "NTR", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 4px 16px;
+    border: 1px solid var(--pink-bright);
+    border-radius: 4px;
+    transition: background-color 0.25s ease;
+}
+
+.publication-links a:hover {
+    background-color: var(--navy);
+}
+
+@media only screen and (min-width: 605px) and (max-width: 992px) {
+    #publications {
+        padding-left: unset;
+        padding-right: unset;
+        margin-bottom: 20%;
+        margin-left: 3%;
+        margin-right: 3%;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    #publications {
+        padding-left: unset;
+        padding-right: unset;
+        margin-bottom: 20%;
+        margin-left: 3%;
+    }
+
+    .publication-card {
+        flex-direction: column;
+        gap: 12px;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .publication-title {
+        font-size: 20px;
+    }
+}

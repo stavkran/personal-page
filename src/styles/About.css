@@ -9,7 +9,8 @@
     padding-top: 20px;
     list-style-type: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(150px, 10px));
+    grid-template-columns: repeat(2, minmax(150px, 200px));
+    row-gap: 6px;
 }
 
 .about-description li {
@@ -21,7 +22,7 @@
 
 .about-description li::before {
     content: "▹    ";
-    color: var(--green-bright);
+    color: var(--pink-bright);
     position: absolute;
     left: 0;
 }
@@ -36,7 +37,7 @@
     color: var(--slate);
     max-width: 600px;
     font-size: 22px;
-    text-align: justify;
+    line-height: 1.6;
     margin: 0;
 }
 
@@ -57,6 +58,11 @@
     margin-left: 30px;
     box-shadow: 6px 13px 23px -5px rgba(0, 0, 0, 0.46);
     border: none;
+    height: auto !important;
+}
+
+.about-image {
+    transition: transform 0.25s ease;
 }
 
 @media only screen and (min-width: 605px ) and (max-width: 992px) {
@@ -90,7 +96,6 @@
 
     .about-description {
         font-size: 18px;
-        text-align: justify;
     }
 
     .about-description a,

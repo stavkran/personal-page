@@ -32,19 +32,21 @@ class NavBar extends React.Component {
         <a href="#intro">/home</a>,
         <a href="#about">/about</a>,
         <a href="#experience">/experience</a>,
+        <a href="#education">/education</a>,
+        <a href="#publications">/publications</a>,
         <a href="#projects">/personal-projects</a>
     ]; 
 
     return (
         <div className="sidebar-nav">
             <div className="sidebar-logos" href="/">
-            <a href="mailto:stkraniti@gmail.com">
+            <a href="mailto:stavkraniti01@gmail.com">
             <EmailRoundedIcon style={{ fontSize: 20 }}></EmailRoundedIcon>
             </a>
-            <a href="https://github.com/stavkran" target="_blank">
+            <a href="https://github.com/stavkran" target="_blank" rel="noopener noreferrer">
             <GitHubIcon style={{ fontSize: 19 }}></GitHubIcon>
             </a>
-            <a href="https://www.linkedin.com/in/stavriana-kraniti/" target="_blank">
+            <a href="https://www.linkedin.com/in/stavriana-kraniti/" target="_blank" rel="noopener noreferrer">
             <LinkedInIcon style={{ fontSize: 21 }}></LinkedInIcon>
             </a>
             </div>
@@ -59,7 +61,7 @@ class NavBar extends React.Component {
                 <Sidenav.Body>
                     <div className="sidebar-links">
                     {links.map((link, i) => (
-                        <FadeInSection delay={`${i + 1}00ms`}>
+                        <FadeInSection delay={`${i + 1}00ms`} key={i}>
                             <div>{link}</div>
                         </FadeInSection>
                     ))}

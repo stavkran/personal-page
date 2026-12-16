@@ -28,6 +28,7 @@
 a {
     text-decoration: none !important;
     color: var(--pink-bright) !important;
+    transition: color 0.2s ease;
 }
 
 a:hover {
