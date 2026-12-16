@@ -91,7 +91,7 @@ function CountUp({ value, decimals = 0, start }) {
 // An invisible full copy reserves the space so the layout never jumps.
 const HEADLINE = [
     { text: "hi, it's " },
-    { text: "Stavriana Kraniti", accent: true },
+    { text: "Stavriana", accent: true },
     { text: "." },
 ];
 const HEADLINE_LENGTH = HEADLINE.reduce((n, part) => n + part.text.length, 0);
@@ -100,7 +100,7 @@ function TypedHeadline() {
     const [count, setCount] = useState(prefersReducedMotion() ? HEADLINE_LENGTH : 0);
     useEffect(() => {
         if (count >= HEADLINE_LENGTH) return undefined;
-        const delay = count === 0 ? 400 : 55 + Math.random() * 45;
+        const delay = count === 0 ? 500 : 85;
         const t = setTimeout(() => setCount(c => c + 1), delay);
         return () => clearTimeout(t);
     }, [count]);
@@ -117,7 +117,7 @@ function TypedHeadline() {
     });
 
     return (
-        <h1 className="pf-hero-name" aria-label="hi, it's Stavriana Kraniti.">
+        <h1 className="pf-hero-name" aria-label="hi, it's Stavriana.">
             <span className="pf-typed-ghost" aria-hidden="true">
                 {HEADLINE.map((part, i) => (
                     <span key={i}>{part.text}</span>
@@ -125,7 +125,7 @@ function TypedHeadline() {
             </span>
             <span className="pf-typed" aria-hidden="true">
                 {typed}
-                <span className="pf-caret"></span>
+                <span className={`pf-caret ${count >= HEADLINE_LENGTH ? "is-done" : ""}`}></span>
             </span>
         </h1>
     );
@@ -184,6 +184,10 @@ function Hero() {
         <section id="top" className="pf-hero">
             <div className="pf-hero-grid">
                 <div className="pf-hero-copy">
+                    <div className="pf-status">
+                        <span className="pf-dot" aria-hidden="true"></span>
+                        Based in {profile.location}
+                    </div>
                     <TypedHeadline />
                     <p className="pf-hero-role">{profile.role}</p>
                     <div className="pf-focus">
